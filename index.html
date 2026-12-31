@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amine Belkehia — Short-form ads for e-com brands</title>
+<meta name="description" content="I edit TikToks, Reels and Shorts for e-com brands: a hook in the first second, and a story that actually sells the product.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Amine Belkehia — Ads that stop the scroll">
+<meta property="og:description" content="Short-form video ads for e-commerce brands: UGC edits, AI product videos, hooks and captions.">
+<meta property="og:image" content="/media/hero.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#0A0A0A; --surface:#141414; --raised:#1C1C1C; --line:rgba(255,255,255,.08);
+  --text:#F5F5F0; --muted:#8C8C86; --accent:#D4FF3F;
+  --display:"Clash Display","Geist",system-ui,sans-serif;
+  --body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:clamp(20px,4vw,40px); --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.label{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.label.accent{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(38px,5vw,52px);line-height:1.02}
+.lead{color:var(--muted);font-size:15px;max-width:440px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font:500 15px/1 var(--body);letter-spacing:-.005em;transition:transform .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-accent{background:var(--accent);color:#0A0A0A}
+.btn-ghost{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:16px;height:16px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,10,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:600 18px/1 var(--display);letter-spacing:-.01em}
+.logo i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.nav-links{display:flex;gap:30px;color:var(--muted);font-weight:500}
+.nav-links a:hover{color:var(--text)}
+.nav .btn{height:44px;padding:0 20px}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:120px 0 70px}
+.hero video,.hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.25) 40%,rgba(10,10,10,.92) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1{font-size:clamp(56px,9vw,104px);line-height:.95;letter-spacing:-.03em;max-width:900px}
+.hero p{font-size:18px;line-height:1.55;color:rgba(245,245,240,.78);max-width:520px;margin:26px 0 34px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:rgba(245,245,240,.85)}
+
+/* Ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg)}
+.ticker-track{display:flex;gap:36px;width:max-content;animation:tick 40s linear infinite}
+.ticker span{font:500 20px/1 var(--display);white-space:nowrap;color:rgba(245,245,240,.9);display:flex;align-items:center;gap:36px}
+.ticker span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:110px 0}
+.sec-head{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.sec-head .label{margin-bottom:16px}
+.sec-head .lead{justify-self:end}
+
+/* Work */
+.brand{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
+.brand-copy h3{font-size:clamp(40px,4.4vw,56px);line-height:1;letter-spacing:-.025em;margin:14px 0 18px}
+.brand-copy p{color:var(--muted);max-width:470px}
+.brand-copy .tags{margin-top:22px}
+.brand-link{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-weight:500}
+.brand-link svg{width:13px;height:13px;color:var(--accent)}
+.collabs{margin-top:18px}
+.collabs .label{margin-bottom:10px}
+.collabs .tag em{font-style:normal;color:var(--muted);margin-left:6px}
+
+.deck{justify-self:center;width:420px;max-width:100%;user-select:none;-webkit-user-select:none}
+.stage{position:relative;height:462px;touch-action:pan-y}
+.card{position:absolute;top:0;left:0;width:260px;height:462px;border-radius:20px;overflow:hidden;background:linear-gradient(165deg,#34401A 0%,#1A1C16 50%,#0E0E0E 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 40px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.35);transform-origin:left center;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease,filter .45s ease}
+.card img.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
+.card video.ready{opacity:1}
+.card-top{position:absolute;top:14px;left:16px;right:14px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:2}
+.card-top .label{color:rgba(245,245,240,.82);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.card-top .num{color:rgba(245,245,240,.5)}
+.sound{pointer-events:auto;height:32px;min-width:32px;padding:0 12px 0 10px;border-radius:999px;display:flex;align-items:center;gap:6px;font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(10,10,10,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text);transition:background .2s,opacity .2s}
+.sound.on{background:var(--accent);border-color:var(--accent);color:#0A0A0A;padding:0}
+.sound.on span{display:none}
+.sound svg{width:15px;height:15px}
+.card:not(.front) .sound{opacity:0;pointer-events:none}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15);z-index:2;opacity:0;transition:opacity .2s}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.card.front .bar{opacity:1}
+.spin{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--accent);animation:spin .8s linear infinite;z-index:2;display:none}
+.card.loading .spin{display:block}
+.paused-ico{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:none;align-items:center;justify-content:center;background:rgba(10,10,10,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2;pointer-events:none}
+.card.paused .paused-ico{display:flex}
+@keyframes spin{to{transform:rotate(360deg)}}
+.controls{display:flex;align-items:center;gap:14px;margin-top:22px;padding-left:2px}
+.arrow{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.14);transition:background .2s,transform .2s}
+.arrow:hover{background:rgba(255,255,255,.06)}
+.arrow.next{background:var(--accent);border-color:var(--accent);color:#0A0A0A}
+.arrow.next:hover{background:var(--accent);transform:translateX(2px)}
+.arrow svg{width:16px;height:16px}
+.count{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--muted);min-width:62px;text-align:center}
+.count b{color:var(--text);font-weight:500}
+
+/* Testimonials */
+.testi{columns:3;column-gap:16px}
+.testi figure{break-inside:avoid;margin:0 0 16px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.testi img{width:100%;height:auto;border-radius:12px}
+
+/* Services */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 24px 30px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;transition:border-color .25s,background .25s}
+.svc:hover{border-color:rgba(212,255,63,.35);background:var(--raised)}
+.svc .ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(212,255,63,.1);color:var(--accent)}
+.svc .ico svg{width:22px;height:22px}
+.svc h3{font-size:22px;font-weight:500;letter-spacing:-.005em;line-height:1.2;margin-bottom:10px}
+.svc p{color:var(--muted)}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{border-top:1px solid rgba(255,255,255,.16);padding-top:22px}
+.step .label{color:var(--accent);margin-bottom:36px}
+.step h3{font-size:22px;font-weight:500;letter-spacing:-.005em;margin-bottom:10px}
+.step p{color:var(--muted)}
+
+/* Quote */
+.quote{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.quote-copy .lead{margin-top:18px}
+.quote-copy ul{list-style:none;margin-top:30px;display:grid;gap:12px}
+.quote-copy li{display:flex;gap:12px;align-items:center;color:rgba(245,245,240,.85)}
+.quote-copy li i{width:22px;height:22px;border-radius:50%;background:rgba(212,255,63,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.quote-copy li svg{width:12px;height:12px}
+form.q{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px}
+.q fieldset{border:0;margin-bottom:26px}
+.q legend{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);font-weight:500;cursor:pointer;transition:all .18s}
+.chip span:hover{border-color:rgba(255,255,255,.3)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:#0A0A0A}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.q input[type=text],.q textarea{width:100%;background:var(--bg);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:var(--text);font:400 15px/1.5 var(--body);padding:13px 15px;outline:none;transition:border-color .2s}
+.q textarea{min-height:110px;resize:vertical}
+.q input[type=text]:focus,.q textarea:focus{border-color:rgba(212,255,63,.6)}
+.q ::placeholder{color:#5f5f5a}
+.q .row{display:grid;gap:10px}
+.q .btn{width:100%;justify-content:center;height:54px;font-size:16px}
+.q .hint{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+.q .err{color:#ff8a7a;font-size:13px;margin-top:10px;display:none}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;font:500 20px/1.3 var(--display);letter-spacing:-.005em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .25s,background .25s}
+.faq summary i svg{width:14px;height:14px}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#0A0A0A}
+.faq details p{color:var(--muted);padding:0 50px 24px 0;max-width:640px}
+
+/* Contact */
+.contact{padding:120px 0}
+.contact-box{background:radial-gradient(120% 140% at 100% 0%,rgba(212,255,63,.14) 0%,rgba(212,255,63,0) 55%),var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(36px,6vw,72px)}
+.contact h2{font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:-.03em;max-width:900px;margin:18px 0 22px}
+.contact p{color:var(--muted);font-size:18px;max-width:520px;margin-bottom:34px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer a:hover{color:var(--text)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Tablet */
+@media (max-width:1024px){
+  .grid4,.steps{grid-template-columns:repeat(2,1fr)}
+  .testi{columns:2}
+  .brand{gap:36px}
+}
+/* Phone */
+@media (max-width:760px){
+  .nav-links{display:none}
+  .nav .btn{height:40px;padding:0 16px;font-size:14px}
+  section{padding:80px 0}
+  .sec-head{grid-template-columns:1fr;gap:18px;margin-bottom:40px}
+  .sec-head .lead{justify-self:start}
+  .hero{padding-bottom:48px}
+  .hero p{font-size:16px}
+  .brand{grid-template-columns:1fr;gap:34px;padding:52px 0}
+  .brand .deck{order:2}
+  .deck{width:100%;max-width:360px}
+  .stage{height:426px}
+  .card{width:240px;height:426px}
+  .testi{columns:1}
+  .grid4,.steps{grid-template-columns:1fr}
+  .svc{min-height:0}
+  .step .label{margin-bottom:18px}
+  .quote{grid-template-columns:1fr;gap:36px}
+  form.q{padding:22px}
+  .faq summary{font-size:18px}
+  .faq details p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker-track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Amine Belkehia, back to top"><i></i>Amine Belkehia</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-accent" href="#quote">Get a quote</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Intro">
+    <img class="hero-img" src="/media/hero.jpg" alt="" aria-hidden="true">
+    <video id="heroVideo" muted loop playsinline preload="none" poster="/media/hero.jpg" aria-hidden="true"></video>
+    <div class="wrap">
+      <h1>Ads that stop the scroll.</h1>
+      <p>I edit TikToks, Reels and Shorts for e-com brands: a hook in the first second, and a story that actually sells the product.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent" href="#quote">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn btn-ghost" href="#work">See my work</a>
+      </div>
+      <div class="tags" aria-label="Highlights">
+        <span class="tag">Hook-first edits</span><span class="tag">Fast delivery</span><span class="tag">Every format, ready to post</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="label">01 — Selected work</p><h2>Brands I’ve worked with.</h2></div>
+        <p class="lead">Every video here was made for a real brand. Tap the arrows or swipe to flip through the ads I’ve edited for each one.</p>
+      </div>
+      <div id="brands"></div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="label">02 — Testimonials</p><h2>What clients say.</h2></div>
+        <p class="lead">Real messages clients sent me after delivery, shown as they were sent. Names hidden for privacy.</p>
+      </div>
+      <div class="testi" id="testi"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="label">03 — Services</p><h2>Everything your ad needs, in one edit.</h2></div>
+        <p class="lead">You bring the product. I handle the cut, the hook, the captions and the formats, so your ads are ready to run.</p>
+      </div>
+      <div class="grid4">
+        <article class="svc reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></div><div><h3>UGC ad editing</h3><p>Raw creator footage turned into tight, hook-first ads with captions, b-roll and sound design.</p></div></article>
+        <article class="svc reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></div><div><h3>AI product videos</h3><p>Product spots generated and edited with AI tools. No shoot needed, perfect for new launches.</p></div></article>
+        <article class="svc reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><h3>Hooks &amp; variations</h3><p>Several openings for the same ad, so you can test what really stops the scroll.</p></div></article>
+        <article class="svc reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M14 15h3M7 11h10"/></svg></div><div><h3>Captions &amp; formats</h3><p>Clean, on-brand captions and exports in 9:16, 4:5 and 1:1, ready to upload.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="label">04 — Process</p><h2>From brief to ready-to-post.</h2></div>
+        <p class="lead">A simple four-step workflow. You always know what’s happening and what comes next.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><p class="label">01</p><h3>Get in touch</h3><p>Send a quote request or book a call. We talk about your product, your audience and the ads you want to run.</p></div>
+        <div class="step reveal"><p class="label">02</p><h3>Brief &amp; hooks</h3><p>You send footage or product info. I plan the angle and the opening hooks.</p></div>
+        <div class="step reveal"><p class="label">03</p><h3>Edit</h3><p>I cut the first version with captions, music and pacing built for the platform.</p></div>
+        <div class="step reveal"><p class="label">04</p><h3>Revise &amp; deliver</h3><p>We polish it together, then you get every format ready to post.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote">
+    <div class="wrap quote">
+      <div class="quote-copy reveal">
+        <p class="label">05 — Get a quote</p>
+        <h2 style="margin-top:16px">Tell me what you need.</h2>
+        <p class="lead">Pick your services and how many videos you need a month. Your request opens in WhatsApp, ready to send, and I reply with a price for your project.</p>
+        <ul>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>A price based on your project, not a fixed package</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>One-off videos or a monthly batch</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Prefer to talk? <a href="https://calendly.com/belkehiaameen/30min" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Book a free call</a></li>
+        </ul>
+      </div>
+      <form class="q reveal" id="quoteForm" novalidate>
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="svc" value="UGC ad editing"><span>UGC ad editing</span></label>
+            <label class="chip"><input type="checkbox" name="svc" value="AI product videos"><span>AI product videos</span></label>
+            <label class="chip"><input type="checkbox" name="svc" value="Hooks & variations"><span>Hooks &amp; variations</span></label>
+            <label class="chip"><input type="checkbox" name="svc" value="Captions & formats"><span>Captions &amp; formats</span></label>
+            <label class="chip"><input type="checkbox" name="svc" value="Motion design"><span>Motion design</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Videos per month</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="vol" value="1–4 videos"><span>1–4</span></label>
+            <label class="chip"><input type="radio" name="vol" value="5–12 videos"><span>5–12</span></label>
+            <label class="chip"><input type="radio" name="vol" value="More than 12 videos"><span>12+</span></label>
+            <label class="chip"><input type="radio" name="vol" value="Just one video for now"><span>Just one for now</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>About your brand <span style="text-transform:none;letter-spacing:0">(optional)</span></legend>
+          <div class="row">
+            <input type="text" name="brand" placeholder="Brand or store name / link" autocomplete="organization">
+            <textarea name="msg" placeholder="Your product, the platform, ads you like, a deadline…"></textarea>
+          </div>
+        </fieldset>
+        <button class="btn btn-accent" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+          Send on WhatsApp
+        </button>
+        <p class="err" id="qErr">Pick at least one service so I know what you need.</p>
+        <p class="hint">Opens WhatsApp with your message filled in. You press send.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="label">06 — FAQ</p><h2>Questions, answered.</h2></div>
+        <p class="lead">Something else on your mind? Ask me on WhatsApp or on a free call.</p>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <p class="label accent">Let’s work together</p>
+        <h2>Got a product that needs to sell? Let’s make it scroll-stopping.</h2>
+        <p>Send me a quote request on WhatsApp, or book a free 30-minute call. We’ll look at your product, your current ads and what to test first.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-accent" href="#quote">Get a quote</a>
+          <a class="btn btn-ghost" href="https://calendly.com/belkehiaameen/30min" target="_blank" rel="noopener">Book a free call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Amine Belkehia</span>
+    <span>Short-form ads for e-com brands</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+/* ===== Settings: change these ===== */
+const WHATSAPP_NUMBER = ""; // your number in international format, digits only, e.g. "21612345678"
+
+const BRANDS = [
+  { id:"noon", name:"NOON", kicker:"01 — Client · Fashion", count:8,
+    text:"NOON is a Tunisian clothing brand built around cargo pants. I create their short-form ads and social creatives: product drops, sale campaigns and styling videos that show the fit in motion.",
+    tags:["Fashion","Product ads","Sales campaigns"], link:["noonclo.com","https://noonclo.com"] },
+  { id:"nyla", name:"NYLA", kicker:"02 — Client · Personal care", count:7,
+    text:"NYLA is a Tunisian natural cream deodorant with five scents. I produce their AI-generated ads in Google Flow: PS2-style characters, fast camera moves and punchy captions that make a daily-care product stand out.",
+    tags:["Personal care","AI video","Captions"], link:["nylacare.shop","https://nylacare.shop"] },
+  { id:"safa", name:"SAFA", kicker:"03 — Client · Health & wellness", count:2,
+    text:"SAFA is a natural supplement that supports liver health. I edit ads that explain its benefits simply and build trust, with clear captions and clean product shots.",
+    tags:["Health & wellness","Supplements","Educational ads"] },
+  { id:"movo", name:"MOVO TN", kicker:"04 — Client · E-commerce", count:8,
+    text:"MOVO TN is a Tunisian e-commerce brand with a range of products. I edit fast, product-focused ads for each item, built to stop the scroll and drive orders.",
+    tags:["E-commerce","Multiple products","Conversion ads"] },
+  { id:"fares", name:"Fares Boughzou", label:"FARES ×", kicker:"05 — Collaboration · Creator × brands", count:7,
+    text:"Brand collaborations with Fares Boughzou. I edit the sponsored videos he makes with brands, keeping his personal style while making sure the product lands, from fragrance launches and hair care to a food festival we covered together.",
+    collabs:[["× Aurea","Fragrance"],["× Hair care brand","Hair product"],["× Food festival","Event"]],
+    tags:["Creator collab","Sponsored content","Product placement"] },
+  { id:"reel", name:"@alinsen.tv", label:"ALINSEN.TV", kicker:"06 — My reels page", count:5,
+    text:"My own reels page, where I test new formats, hooks and editing styles before bringing the best ones to my clients.",
+    tags:["Reels","Motion design","Hook tests"], link:["Watch on Instagram","https://www.instagram.com/alinsen.tv/"] }
+];
+
+const TESTIMONIALS = [
+  ["t1","Client message: It’s good, perfect. That’s exactly what I wanted. Good job bro."],
+  ["t2","Client message: Bro, the video is really strong, exactly how I wanted it. Good job Amine."],
+  ["t3","Client message: Yes bro, I liked them. Good."],
+  ["t4","Client message: It’s really nice, I love it. Good job Amine."],
+  ["t5","Client message: Thank you, Amine. Great work."],
+  ["t6","Client message: No need to thank me, brother. You’re a hard worker and you deserve the best."],
+  ["t7","Client message: Thanks a lot Ameen, great job, I like it."]
+];
+
+const FAQS = [
+  ["What kind of videos do you edit?","Short-form ads for e-commerce brands: UGC edits, product demos, offer ads and AI-generated product videos for TikTok, Reels, Shorts and Meta."],
+  ["What do I need to send you?","Your raw footage or product photos, your brand guidelines if you have them, and a few ads you like. No footage yet? We can create it with AI."],
+  ["How long does a video take?","It depends on the length and how many variations you need. We agree on a clear timeline before anything starts."],
+  ["How many revisions are included?","We set the number of revision rounds together before starting, so you know exactly what you get."],
+  ["Which formats do you deliver?","Every ad comes in 9:16 for TikTok, Reels and Shorts, plus 4:5 or 1:1 for feed placements when you need them."],
+  ["How much does it cost?","Every project is different, so I price it on what you need. Send a quote request above and I’ll reply with a clear price."]
+];
+
+const TICKER = ["TikTok Ads","Instagram Reels","YouTube Shorts","Meta Ads","UGC edits","AI product videos","Captions","Hooks that convert"];
+
+/* ===== Icons ===== */
+const I = {
+  muted:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="m16 9 5 6M21 9l-5 6"/></svg>',
+  sound:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
+  right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  play:'<svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+};
+const pad = n => String(n).padStart(2,"0");
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+/* ===== Ticker ===== */
+document.getElementById("ticker").innerHTML = [...TICKER,...TICKER].map(t => `<span>${t}</span>`).join("");
+
+/* ===== Testimonials ===== */
+document.getElementById("testi").innerHTML = TESTIMONIALS.map(([f,alt]) =>
+  `<figure class="reveal"><img src="/media/t/${f}.png" alt="${esc(alt)}" loading="lazy" decoding="async"></figure>`).join("");
+
+/* ===== FAQ ===== */
+document.getElementById("faqList").innerHTML = FAQS.map(([q,a]) =>
+  `<details class="reveal"><summary>${esc(q)}<i>${I.plus}</i></summary><p>${esc(a)}</p></details>`).join("");
+
+/* ===== Brands + decks ===== */
+const brandsEl = document.getElementById("brands");
+brandsEl.innerHTML = BRANDS.map(b => {
+  const cards = Array.from({length:b.count}, (_,i) => `
+    <div class="card" data-i="${i}">
+      <img class="still" src="/media/p/${b.id}-${i+1}.jpg" alt="${esc(b.name)} ad ${i+1}" loading="lazy" decoding="async" width="360" height="640">
+      <div class="card-top"><span class="label">${esc(b.label||b.name)} <span class="num">${pad(i+1)}</span></span>
+        <button class="sound" type="button" aria-label="Turn sound on">${I.muted}<span>Unmute</span></button></div>
+      <div class="spin"></div><div class="paused-ico">${I.play}</div>
+      <div class="bar"><i></i></div>
+    </div>`).join("");
+  const collabs = b.collabs ? `<div class="collabs"><p class="label">Collabs</p><div class="tags">${b.collabs.map(([a,c]) => `<span class="tag">${esc(a)}<em>${esc(c)}</em></span>`).join("")}</div></div>` : "";
+  const link = b.link ? `<a class="brand-link" href="${b.link[1]}" target="_blank" rel="noopener">${esc(b.link[0])} ${I.out}</a>` : "";
+  return `<article class="brand reveal">
+    <div class="deck" data-brand="${b.id}" data-count="${b.count}">
+      <div class="stage">${cards}</div>
+      <div class="controls">
+        <button class="arrow prev" type="button" aria-label="Previous video">${I.left}</button>
+        <span class="count" aria-live="polite"><b>01</b> / ${pad(b.count)}</span>
+        <button class="arrow next" type="button" aria-label="Next video">${I.right}</button>
+      </div>
+    </div>
+    <div class="brand-copy">
+      <p class="label accent">${esc(b.kicker)}</p>
+      <h3>${esc(b.name)}</h3>
+      <p>${esc(b.text)}</p>
+      ${collabs}
+      <div class="tags">${b.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      ${link}
+    </div>
+  </article>`;
+}).join("");
+
+/* One video element per deck. Only the front card ever loads a video,
+   and only the deck most in view plays. When a video ends, the deck moves to the next one. */
+let soundOn = false;
+const decks = [];
+const phone = () => matchMedia("(max-width:760px)").matches;
+
+function layout(d){
+  const n = d.count, cards = d.cards;
+  const off = phone() ? [0,56,104,140] : [0,70,130,170];
+  cards.forEach((c,i) => {
+    const k = (i - d.cur + n) % n;
+    const kk = Math.min(k,3);
+    const scale = [1,.88,.78,.7][kk];
+    c.style.transform = `translateX(${off[kk]}px) translateY(${kk*0}px) scale(${scale})`;
+    c.style.opacity = k === 0 ? 1 : k === 1 ? .92 : k === 2 ? .78 : 0;
+    c.style.zIndex = 10 - kk;
+    c.style.filter = k === 0 ? "none" : `brightness(${k===1?.75:.6})`;
+    c.classList.toggle("front", k === 0);
+    c.setAttribute("aria-hidden", k === 0 ? "false" : "true");
+  });
+  d.countEl.innerHTML = `<b>${pad(d.cur+1)}</b> / ${pad(n)}`;
+}
+
+function updateSoundBtns(){
+  decks.forEach(d => d.cards.forEach(c => {
+    const b = c.querySelector(".sound");
+    b.classList.toggle("on", soundOn);
+    b.innerHTML = soundOn ? I.sound : I.muted + "<span>Unmute</span>";
+    b.setAttribute("aria-label", soundOn ? "Turn sound off" : "Turn sound on");
+  }));
+}
+
+function unload(d){
+  const v = d.video;
+  v.pause();
+  if (v.getAttribute("src")) { v.removeAttribute("src"); v.load(); }
+  v.classList.remove("ready");
+  d.cards.forEach(c => c.classList.remove("loading","paused"));
+  d.loadedIdx = -1;
+}
+
+function playFront(d){
+  const v = d.video, card = d.cards[d.cur];
+  if (v.parentNode !== card) card.insertBefore(v, card.querySelector(".card-top"));
+  card.classList.remove("paused");
+  if (d.loadedIdx !== d.cur) {
+    v.classList.remove("ready");
+    card.classList.add("loading");
+    v.src = `/media/v/${d.id}-${d.cur+1}.mp4`;
+    d.loadedIdx = d.cur;
+  }
+  v.muted = !soundOn;
+  const p = v.play();
+  if (p && p.catch) p.catch(() => { v.muted = true; if (soundOn) { soundOn = false; updateSoundBtns(); } v.play().catch(()=>{}); });
+}
+
+function go(d, step){
+  d.cur = (d.cur + step + d.count) % d.count;
+  d.video.pause();
+  d.video.classList.remove("ready");
+  d.cards.forEach(c => { c.classList.remove("loading","paused"); c.querySelector(".bar i").style.width = "0"; });
+  layout(d);
+  if (d === activeDeck) playFront(d); else unload(d);
+}
+
+let activeDeck = null;
+function setActive(d){
+  if (activeDeck === d) return;
+  if (activeDeck) unload(activeDeck);
+  activeDeck = d;
+  if (d) playFront(d);
+}
+
+document.querySelectorAll(".deck").forEach(el => {
+  const d = { el, id: el.dataset.brand, count: +el.dataset.count, cur: 0, loadedIdx: -1,
+    cards: [...el.querySelectorAll(".card")], countEl: el.querySelector(".count"), ratio: 0 };
+  const v = document.createElement("video");
+  v.muted = true; v.playsInline = true; v.setAttribute("playsinline",""); v.preload = "auto";
+  v.addEventListener("loadeddata", () => { v.classList.add("ready"); d.cards[d.cur].classList.remove("loading"); });
+  v.addEventListener("waiting", () => d.cards[d.cur].classList.add("loading"));
+  v.addEventListener("playing", () => d.cards[d.cur].classList.remove("loading","paused"));
+  v.addEventListener("timeupdate", () => { if (v.duration) d.cards[d.cur].querySelector(".bar i").style.width = (v.currentTime/v.duration*100) + "%"; });
+  v.addEventListener("ended", () => go(d, 1));
+  d.video = v;
+  decks.push(d);
+  layout(d);
+
+  el.querySelector(".prev").addEventListener("click", () => { setActive(d); go(d,-1); });
+  el.querySelector(".next").addEventListener("click", () => { setActive(d); go(d, 1); });
+
+  d.cards.forEach((c,i) => {
+    c.addEventListener("click", e => {
+      if (e.target.closest(".sound")) return;
+      if (i !== d.cur) { setActive(d); go(d, (i - d.cur + d.count) % d.count); return; }
+      if (activeDeck !== d) { setActive(d); return; }
+      if (v.paused) { v.play().catch(()=>{}); c.classList.remove("paused"); }
+      else { v.pause(); c.classList.add("paused"); }
+    });
+    c.querySelector(".sound").addEventListener("click", e => {
+      e.stopPropagation();
+      soundOn = !soundOn;
+      updateSoundBtns();
+      if (activeDeck !== d) setActive(d);
+      v.muted = !soundOn;
+      if (v.paused) { v.play().catch(()=>{}); c.classList.remove("paused"); }
+    });
+  });
+
+  // Swipe
+  const stage = el.querySelector(".stage");
+  let sx = 0, sy = 0, moving = false;
+  stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; moving = true; }, {passive:true});
+  stage.addEventListener("touchend", e => {
+    if (!moving) return; moving = false;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { setActive(d); go(d, dx < 0 ? 1 : -1); }
+  }, {passive:true});
+});
+updateSoundBtns();
+addEventListener("resize", () => decks.forEach(layout));
+
+// The deck most in view plays; everything else stays as still frames
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { const d = decks.find(x => x.el === en.target); if (d) d.ratio = en.isIntersecting ? en.intersectionRatio : 0; });
+  const best = decks.reduce((a,b) => (b.ratio > (a ? a.ratio : 0) ? b : a), null);
+  setActive(best && best.ratio >= .55 ? best : null);
+}, { threshold: [0,.25,.55,.75,1] });
+decks.forEach(d => io.observe(d.el));
+
+document.addEventListener("visibilitychange", () => { if (document.hidden && activeDeck) activeDeck.video.pause(); else if (activeDeck) playFront(activeDeck); });
+
+/* ===== Hero background video: load after the page is ready ===== */
+const hv = document.getElementById("heroVideo");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType||""));
+if (!reduce && !slow) addEventListener("load", () => { hv.src = "/media/hero.mp4"; hv.play().catch(()=>{}); });
+new IntersectionObserver(([en]) => { if (!hv.getAttribute("src")) return; en.isIntersecting ? hv.play().catch(()=>{}) : hv.pause(); }).observe(hv);
+
+/* ===== Quote form -> WhatsApp ===== */
+document.getElementById("quoteForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, err = document.getElementById("qErr");
+  const svcs = [...f.querySelectorAll('input[name=svc]:checked')].map(x => x.value);
+  if (!svcs.length) { err.style.display = "block"; return; }
+  err.style.display = "none";
+  const vol = (f.querySelector('input[name=vol]:checked')||{}).value;
+  const brand = f.brand.value.trim(), msg = f.msg.value.trim();
+  const lines = ["Hi Amine! I'd like a quote.", "", "Services: " + svcs.join(", ")];
+  if (vol) lines.push("Volume: " + vol + " per month");
+  if (brand) lines.push("Brand: " + brand);
+  if (msg) lines.push("", msg);
+  const text = encodeURIComponent(lines.join("\n"));
+  const url = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}` : `https://wa.me/?text=${text}`;
+  window.open(url, "_blank", "noopener");
+});
+
+/* ===== Reveal on scroll ===== */
+const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".reveal").forEach(el => ro.observe(el));
+</script>
+</body>
+</html>
